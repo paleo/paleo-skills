@@ -6,7 +6,7 @@ The `site-schema.json` file defines the structure of a ParoiCMS website.
 
 ```json
 {
-  "ParoiCMSSiteSchemaFormatVersion": "10",
+  "ParoiCMSSiteSchemaFormatVersion": "11",
   "languages": ["en", "fr"],
   "languageRoutingMode": "auto",
   "plugins": [
@@ -28,7 +28,7 @@ The `site-schema.json` file defines the structure of a ParoiCMS website.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `ParoiCMSSiteSchemaFormatVersion` | `"10"` | Schema version (required) |
+| `ParoiCMSSiteSchemaFormatVersion` | `"11"` | Schema version (required) |
 | `languages` | `string[]` | Language codes (ISO 639-1), first is primary |
 | `languageRoutingMode` | `"auto" \| "prefixAll" \| "prefixSecondary"` | URL language prefix mode |
 | `plugins` | `(string \| PluginRef)[]` | List of plugins |
@@ -104,8 +104,8 @@ A site section with a fixed URL path:
 | `regularChildrenSorting` | `string \| string[]` | Sorting of regular children in lists and admin UI. Accepts a string (e.g. `"title asc"`, `"publishDate desc"`, `"relativeId desc"`), an array of strings for multi-field sort, or `"manual"`. Supported fields: `title`, `publishDate`, `updatedAt`, `relativeId`, any `varchar` field of the document type, and `manual`. |
 | `childLimit` | `number` | Max children count |
 | `cluster.autoCreate` | `boolean` | Auto-create routing children |
-| `hasFrontendApp` | `boolean` | Serves a SPA |
-| `useUrlQuery` | `boolean` | Expose URL query to templates |
+| `isSpa` | `boolean` | Serves a single-page application: every URL below the document renders the document, except URLs of routing children. Incompatible with `regularChildren`, `redirectTo` and `useUrlQuery` |
+| `useUrlQuery` | `string[]` | Names of the URL query parameters the templates read. Only these reach `doc.urlQuery` and the cache key |
 
 #### `adminUi` options
 
@@ -154,6 +154,7 @@ sibling uniqueness — only the Admin-UI editor is limited to `:relativeId` rout
 |----------|------|-------------|
 | `autoPublish` | `boolean` | Skip draft state |
 | `relativeIdGenerator` | `[string, ...args]` | ID generation strategy |
+| `creationPanel` | `string` | Package name of the plugin whose panel replaces the standard inputs of the creation dialog |
 
 `jsonLdType` specifies the schema.org type for JSON-LD structured data. Allowed values: `"Article"`, `"BlogPosting"`, `"Product"`, `"AboutPage"`, `"ContactPage"`, `"SearchResultsPage"`, `"CollectionPage"`, `"ProfilePage"`. When set, `ogType` is derived automatically if not explicitly provided.
 
@@ -332,6 +333,18 @@ Common predefined fields:
 }
 ```
 
+**Part fields:** the field holds one part of the given part type. Templates read its fields with `doc.field.seo.field.metaTitle`.
+
+```json
+{ "name": "seo", "storedAs": "partField", "partType": "seoOverride" }
+```
+
+**Info panels:** a static panel in the editor, without data. Its HTML comes from the `content` key in the l10n files. `adminUi.severity` sets its color: `"info"`, `"success"`, `"warning"`, `"error"` or `"primary"`; neutral by default.
+
+```json
+{ "name": "aboutHelp", "storedAs": "infoPanel", "adminUi": { "severity": "warning" } }
+```
+
 ## Taxonomies
 
 Any routing document can be used as a taxonomy. Its regular children become the terms:
@@ -384,7 +397,7 @@ Define upload limits:
 
 ```json
 {
-  "ParoiCMSSiteSchemaFormatVersion": "10",
+  "ParoiCMSSiteSchemaFormatVersion": "11",
   "languages": ["fr"],
   "plugins": [
     "@paroicms/tiptap-editor-plugin",

@@ -28,8 +28,9 @@ The `config.json` file configures the ParoiCMS server for standalone websites.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `port` | `number` | - | Server port |
+| `port` | `number` | - | Server port (required) |
 | `hostname` | `string` | - | Hostname to bind to |
+| `trustProxy` | `number \| boolean \| string` | `false` | Reverse-proxy hops in front of the server (`1` for a single nginx), passed to Express's `trust proxy` |
 | `publicProtocol` | `"http" \| "https"` | `"http"` | Public URL protocol |
 | `publicPort` | `number` | - | Public port (if different from `port`) |
 | `adminUiPort` | `number` | - | Admin UI port (if separate) |
