@@ -5,12 +5,9 @@ export interface JtSiteSchema {
   /**
    * This is the version of the schema engine.
    */
-  ParoiCMSSiteSchemaFormatVersion: "10";
+  ParoiCMSSiteSchemaFormatVersion: "11";
   /**
-   * Specify the list of 2-letters language codes (ISO 639-1) of the website. Use 3-letters codes
-   * (ISO 639-3) for languages that doesn't have a 2-letters code ("qya", etc.). It's possible but
-   * not recommanded to use 5-letters codes with regions (IETF BCP 47, for example "fr-FR"). Every
-   * language is allowed. The first language is the primary language of the website.
+   * Specify the list of 2-letters language codes (ISO 639-1) of the website. Use 3-letters codes (ISO 639-3) for languages that doesn't have a 2-letters code ("qya", etc.). It's possible but not recommanded to use 5-letters codes with regions (IETF BCP 47, for example "fr-FR"). Every language is allowed. The first language is the primary language of the website.
    * @example `["en", "fr"]`
    */
   languages: string[];
@@ -73,8 +70,7 @@ export interface JtSiteType {
   typeName?: "_site";
   kind: "site";
   /**
-   * The site fields. They will be appended to the required fields:
-   * `["access", "title", "contactEmail", "favicon", "ogImage"]`.
+   * The site fields. They will be appended to the required fields: `["access", "title", "contactEmail", "favicon", "ogImage"]`.
    *
    * @example `["logo", "slogan", "phone"]`
    */
@@ -140,20 +136,24 @@ export interface JtDocumentTypeBase {
    */
   childLimit?: number;
   /**
-   * If `true`, the document will serve a SPA. It means that all the child routes will be handled by
-   * the document.
+   * If `true`, the document serves a single-page application: every URL below the document is
+   * handled by the document itself.
    *
-   * This property is not compatible with `routingChildren`, `regularChildren`, `redirectTo`
-   * properties. Also, if the document type is regular, then sibling regular document types must not
-   * have routing or regular children.
+   * This property is not compatible with `regularChildren`, `redirectTo` and `useUrlQuery`. It is
+   * compatible with `routingChildren`: when the next URL segment matches a routing child, the
+   * request is routed to that child instead of the application.
+   *
+   * The page is rendered once for the whole application: every URL below the document shares the
+   * same rendering.
    */
-  hasFrontendApp?: boolean;
+  isSpa?: boolean;
   /**
-   * If `true`, then the url query will be exposed to the liquid templates. By default it's better
-   * to not enable it, then the same content will be served from the cache for all the URL query
-   * values.
+   * The names of the URL query parameters the templates of the type read. Only declared parameters
+   * reach `doc.urlQuery` and take part in the cache key. Each distinct combination of declared
+   * values is cached separately, up to a bounded number of variants per document. Absent or empty
+   * means the URL query is ignored.
    */
-  useUrlQuery?: boolean;
+  useUrlQuery?: string[];
   /**
    * Cluster configuration for this document type.
    */
@@ -198,6 +198,11 @@ export interface JtDocumentAdminUiSettings {
   defaultTab?: JtDocumentTabName;
   /** Used by routing documents only. Default value is `"default"`. */
   menuPlacement?: "default" | "popup";
+  /**
+   * The package name of the plugin providing the panel that replaces the standard inputs in the
+   * document creation dialog. Used by regular documents only.
+   */
+  creationPanel?: string;
 }
 
 export type JtDocumentTabName = "auto" | "edit" | "childDocuments" | "parts";
@@ -205,7 +210,8 @@ export type JtDocumentTabName = "auto" | "edit" | "childDocuments" | "parts";
 export interface JtRegularDocumentType extends JtDocumentTypeBase {
   documentKind: "regular";
   /**
-   * Available values are: `":relativeId-:slug"` and `":yyyy/:mm/:dd/:relativeId-:slug"`.
+   * Available values are: `":relativeId-:slug"`, `":yyyy/:mm/:dd/:relativeId-:slug"`, `":slug"`,
+   * and `":relativeId"`.
    */
   route: string;
   relativeIdGenerator?: JtRelativeIdGeneratorType;
@@ -247,7 +253,12 @@ export interface JtPartType {
 
 // ----- FIELD TYPES -----
 
-export type JtFieldType = JtMainDbFieldType | JtMediaDbFieldType | JtLabelingFieldType;
+export type JtFieldType =
+  | JtMainDbFieldType
+  | JtMediaDbFieldType
+  | JtLabelingFieldType
+  | JtPartFieldType
+  | JtInfoPanelFieldType;
 
 export interface JtFieldTypeBase {
   name: string;
@@ -301,6 +312,26 @@ export interface JtLabelingFieldType extends JtFieldTypeBase {
    * If `true`, multiple terms can be selected. Otherwise, only one term can be selected.
    */
   multiple?: boolean;
+}
+
+export interface JtPartFieldType extends JtFieldTypeBase {
+  storedAs: "partField";
+  /** The type name of the part that this field wraps. */
+  partType: string;
+}
+
+/**
+ * A static informational panel in the document/part editor. Stores no data. Its HTML content
+ * comes from the site-schema l10n files (key `nodeTypes.<typeName>.fields.<fieldName>.content`).
+ */
+export interface JtInfoPanelFieldType extends JtFieldTypeBase {
+  storedAs: "infoPanel";
+  adminUi?: JtInfoPanelAdminUiSettings;
+}
+
+export interface JtInfoPanelAdminUiSettings extends JtFieldAdminUiSettings {
+  /** Default is neutral (gray). */
+  severity?: "info" | "success" | "warning" | "error" | "primary";
 }
 
 export type JtMainDbFieldType =

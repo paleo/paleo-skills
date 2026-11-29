@@ -4,17 +4,21 @@
 export type JtConfiguration = JtSingleSiteConfiguration | JtMultisiteConfiguration;
 
 export interface JtConfigurationBase {
-  /**
-   * It is required.
-   */
-  port?: number;
+  port: number;
   hostname?: string;
+  /**
+   * Number of reverse-proxy hops in front of the server (e.g. `1` for a single nginx),
+   * or `false` if the server is directly exposed. Passed to Express's `trust proxy`.
+   * Default is `false`.
+   */
+  trustProxy?: number | boolean | string;
   /**
    * Default is `"http"`.
    */
   publicProtocol?: "http" | "https";
   publicPort?: number;
   adminUiPort?: number;
+  flatSubDomain?: JtFlatSubDomainConf;
 
   allowRobots: boolean;
   enableCache?: boolean;
@@ -40,6 +44,10 @@ export interface JtConfigurationBase {
   httpRedirections?: JtHttpRedirection[];
 }
 
+export interface JtFlatSubDomainConf {
+  portTemplate: string;
+}
+
 export interface JtHttpRedirection {
   fromFqdn: string;
   to: string;
@@ -61,6 +69,7 @@ export interface JtMultisiteConfiguration extends JtConfigurationBase {
 }
 
 export interface JtSingleSiteConf {
+  aliases?: JtSiteAlias[];
   siteDir: string;
   dataDir: string;
   cacheDir: string;
@@ -73,9 +82,13 @@ export interface JtSingleSiteConf {
   allowUnsafeLogin?: boolean;
 }
 
-export type JtSitePackConf = JtFqdnSitePackConf | JtSubDomainSitePackConf;
+export type JtSitePackConf =
+  | JtFqdnSitePackConf
+  | JtSubDomainSitePackConf
+  | JtFlatSubDomainSitePackConf;
 
 export interface JtSitePackConfBase {
+  aliases?: JtSiteAlias[];
   packName: string;
   sitesDir?: string;
   dataDir: string;
@@ -95,6 +108,12 @@ export interface JtFqdnSitePackConf extends JtSitePackConfBase {
 export interface JtSubDomainSitePackConf extends JtSitePackConfBase {
   serveOn: "subDomain";
   parentDomain: string;
+}
+
+export interface JtFlatSubDomainSitePackConf extends JtSitePackConfBase {
+  serveOn: "flatSubDomain";
+  parentDomain: string;
+  parentSubDomain?: string;
 }
 
 export interface JtGoogleAuthConf {
@@ -127,4 +146,24 @@ export interface JtPluginStaticConfiguration {
   configuration?: {
     [key: string]: unknown;
   };
+}
+
+export type JtSiteAlias = JtSubDomainSiteAlias | JtFlatSubDomainSiteAlias;
+
+export interface JtSiteAliasBase {
+  /** Unique within the pack. Lets a consumer ask for "the same alias" of another pack. */
+  name: string;
+  /** Defaults to the global `publicProtocol`. */
+  publicProtocol?: "http" | "https";
+}
+
+export interface JtSubDomainSiteAlias extends JtSiteAliasBase {
+  serveOn: "subDomain";
+  parentDomain: string;
+}
+
+export interface JtFlatSubDomainSiteAlias extends JtSiteAliasBase {
+  serveOn: "flatSubDomain";
+  parentDomain: string;
+  parentSubDomain?: string;
 }

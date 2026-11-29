@@ -67,11 +67,15 @@ export interface TpDocValues {
   relativeId: string;
   title?: string;
   slug?: string;
+  /**
+   * ISO 8601 formatted date string. For preview document, it fallbacks to the current date
+   */
   publishDate: string;
   /** ISO 8601 formatted date string */
   updatedAt: string;
   metaDescription?: string;
   metaKeywords?: string;
+  overrideLanguage?: string;
 }
 
 export interface TpDocPayload extends TpDocValues {
@@ -79,6 +83,12 @@ export interface TpDocPayload extends TpDocValues {
   id: string;
   languageLabel: string;
   url: string;
+  /**
+   * A site-relative path, like `url`. It equals `url`, unless the document serves a SPA: the value
+   * is then resolved when the page is served, so it can be output as is but must not be compared
+   * or transformed by a string filter.
+   */
+  canonicalUrl: string;
   excerpt?: string;
   list: {
     [listName: string]: TpPart[];
@@ -97,7 +107,6 @@ export interface TpDocPayload extends TpDocValues {
   siblings: TpSiblingDocuments;
   typeLabel: string;
   urlQuery: TpUrlQuery | undefined;
-  frontendAppPath: string | undefined;
   /**
    * Child routing document identifiers. Available on routing document only.
    */

@@ -190,7 +190,7 @@ Example of generated HTML:
 </nav>
 ```
 
-**Note**: To use URL-based pagination, the document type must have `useUrlQuery: true` in the site schema.
+**Note**: URL-based pagination requires the document type to declare the parameter in the site schema: `"useUrlQuery": ["page"]`.
 
 ### out
 
@@ -315,6 +315,7 @@ doc.id                 # Document ID (lNodeId format)
 doc.type               # Document type name
 doc.title              # Document title
 doc.url                # Document URL
+doc.canonicalUrl       # Canonical URL; in a SPA, output it as is, never compare or transform it
 doc.language           # Language code
 doc.languageLabel      # Language display name
 doc.publishDate        # Publication date
@@ -329,7 +330,7 @@ doc.siblings.next      # Next sibling descriptor
 doc.list.*             # Part lists (for documents with parts)
 doc.routing.*          # Child routing descriptors (routing docs only)
 doc.cluster            # Parent cluster reference
-doc.urlQuery           # URL query parameters (if useUrlQuery enabled)
+doc.urlQuery           # URL query parameters declared in useUrlQuery
 ```
 
 ### Part Object (in lists)
