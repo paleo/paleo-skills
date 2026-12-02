@@ -2,6 +2,8 @@
 
 My personal collection of agent skills.
 
+See [Authoring Skills](docs/authoring-skills.md) for skill changes and releases.
+
 ## paroicms-website
 
 Guidelines for working on a ParoiCMS website directory (themes, templates, configuration).
@@ -42,7 +44,9 @@ Discipline for administering a machine from a git repo that documents its config
 npx skills add https://github.com/paleo/paleo-skills --skill sysadmin
 ```
 
-### In your `AGENTS.md` or `CLAUDE.md` file
+### Configure the sysadmin workflow
+
+Add this section to your administration repository's agent instructions:
 
 ```md
 ## Sysadmin workflow
@@ -69,21 +73,12 @@ TypeScript and JavaScript coding style conventions, built around top-down narrat
 npx skills add https://github.com/paleo/paleo-skills --skill top-down-typescript
 ```
 
-## Working on this repository
-
-After a fresh clone:
+## Local environment installation
 
 ```sh
-npm install
 mkdir .plans
 npx -y alignfirst workspace setup
 ```
-
-To use an existing team plans clone, replace `mkdir .plans` with `npx -y alignfirst plans setup <plans-clone-path>`. The configured folder is `skills/`; preserve existing plans and their location.
-
-Setup shares `.plans` and `.local`, then installs dependencies. There is no build, test suite or dev server. See `DEVELOPERS.md` and `npx -y alignfirst workspace --guide`.
-
-The CLI is fetched on demand. `npm install -g alignfirst` is an optional convenience.
 
 ## License
 
