@@ -194,8 +194,7 @@ Do not keep unused code such as variables, functions, implementations, etc.
 
 - About comments: the fewer the better. Comments are read by skilled developers. Each comment must be sharp, concise, straight to the point. Each word must be carefully weighted and chosen.
 - Remove comments that are redundant with the code itself.
-- Inside an implementation, only keep `//` comments to document hacks, TODOs, exceptional situations, or design choices, or to explain the code's purpose when it isn't obvious from its structure.
-- When a comment helps someone use an interface, type, property, function, method, class, or constant, prefer JSDoc (`/** … */`) on the declaration. Editors show it at the point of use.
+- Inside an implementation, only keep inline comments to document hacks, TODOs, exceptional situations, or design choices, or to explain the code's purpose when it isn't obvious from its structure.
 - Do not use comments as annotations for justifying the task you are currently working on.
 
 The following comment must be removed:
@@ -215,7 +214,7 @@ if (!file) throw new ApiError(400);
 const validated = UploadBodyAT.assert(body);
 ```
 
-JSDoc comments should only be used when they add meaningful information. Use one line when possible. Omit `@param` and `@returns` tags that repeat the signature.
+Documentation for an interface, type, property, function, method, class, or constant should use JSDoc syntax.
 
 ```ts
 /** Documentation for `Abc`. */
@@ -227,6 +226,8 @@ interface Abc {
 /** Documentation for `xyz`. */
 function xyz({ x }: Abc) { ... }
 ```
+
+JSDoc comments should only be used when they add meaningful information. Use one line when possible. Omit `@param` and `@returns` tags that repeat the signature.
 
 Example of a comment that must be entirely removed because everything is obvious:
 
