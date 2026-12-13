@@ -219,14 +219,14 @@ JSDoc comments should only be used when they add meaningful information. Use one
 
 ```ts
 interface Abc {
-  /** Zero-based index. */
+  /** Documentation for `x`. */
   x: number;
 }
 
-/** Returns a one-based index or `undefined` if absent. */
+/** Documentation for `xyz`. */
 function xyz({ x }: Abc) {
-  // Older callers use -1 for a missing index.
-  return x === -1 ? undefined : x + 1;
+  // Explanation of an implementation detail.
+  return x;
 }
 ```
 
