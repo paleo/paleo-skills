@@ -224,7 +224,7 @@ interface Abc {
 }
 
 /** Documentation for `xyz`. */
-function xyz({ x }: Abc) { ... }
+function xyz() { ... }
 ```
 
 JSDoc comments should only be used when they add meaningful information. Use one line when possible. Omit `@param` and `@returns` tags that repeat the signature.
