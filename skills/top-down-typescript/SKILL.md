@@ -218,16 +218,14 @@ const validated = UploadBodyAT.assert(body);
 JSDoc comments should only be used when they add meaningful information. Use one line when possible. Omit `@param` and `@returns` tags that repeat the signature.
 
 ```ts
+/** Documentation for `Abc`. */
 interface Abc {
   /** Documentation for `x`. */
   x: number;
 }
 
 /** Documentation for `xyz`. */
-function xyz({ x }: Abc) {
-  // Explanation of an implementation detail.
-  return x;
-}
+function xyz({ x }: Abc) { ... }
 ```
 
 Example of a comment that must be entirely removed because everything is obvious:
