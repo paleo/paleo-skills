@@ -5,7 +5,7 @@ license: CC0 1.0
 compatibility: Assumes a Unix-like shell with git; the sudo example is Linux-specific.
 metadata:
   author: Paleo
-  version: "0.3.3"
+  version: "0.4.0"
   repository: https://github.com/paleo/paleo-skills
 ---
 
@@ -27,7 +27,6 @@ The repo's own instructions tell you which role you have, often keyed to where y
 ## Support
 
 - **Handoff.** To pass instructions or explanations to the operator, write `docs/handoff/<task-name>.md`. Its last instruction: delete this file.
-- Don't commit or push; leave that to the user.
 - Never write a report.
 
 ## Operating the machine — Operator only
