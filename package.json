@@ -2,7 +2,7 @@
   "name": "paleo-skills",
   "private": true,
   "type": "module",
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "docmap": "npx -y alignfirst docmap",
     "workspace": "npx -y alignfirst workspace"
