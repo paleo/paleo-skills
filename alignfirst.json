@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "conventions": {
-    "ticketIdPattern": "^\\d+$",
+    "ticketIdPattern": "^PAR-\\d+$",
     "git": {
       "defaultBranch": "main",
+      "branchNameTemplate": "{TICKET_ID}/{slug-1-3-words}",
       "commit": { "style": "conventionalCommit" }
     }
   },
@@ -13,5 +14,8 @@
     "finalize": [
       { "name": "Install dependencies", "run": ["npm", "install"] }
     ]
+  },
+  "assistant": {
+    "newTicket": "tracker"
   }
 }

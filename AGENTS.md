@@ -14,8 +14,4 @@ Always read before any investigation or work:
 
 ## Workflow
 
-Work directly on `main`. This repository does not branch per ticket.
-
-Increment ticket IDs from the highest existing directory in `.plans/`. Ask the user when unsure.
-
 There is no build, test suite, or dev server.
