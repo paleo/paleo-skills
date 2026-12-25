@@ -38,4 +38,4 @@ Apply the `sharp-writing` skill to every text. The `description` is what agents 
 
 1. Bump `metadata.version` in the skill's frontmatter.
 2. Update the skill's entry in `README.md` when its description changed.
-3. Commit on `main` (conventional commits, no ticket ID) and push: consumers reinstall with `npx skills add`.
+3. Commit (conventional commits, no ticket ID) on the branch of the ticket and open a pull request. Once it is merged, consumers reinstall with `npx skills add`.
