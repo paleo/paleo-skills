@@ -30,7 +30,7 @@ Pick the word that says exactly what you mean. Prefer the common word. Use an el
 
 ## Use plain sentences
 
-Write each sentence the right way round: say who acts, then what they do. Tell events in the order they happen. Use a verb for an action, rather than a noun. Prefer a longer sentence that reads at once to a short one that the reader must decode.
+Say who does what, in the order it happens. Clear comes before short.
 
 - Avoid: "A settled request closes."
 - Write: "When the team agrees on a request, the manager closes it."
