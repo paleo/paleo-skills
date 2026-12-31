@@ -1,10 +1,10 @@
 ---
 name: sharp-writing
 description: Conventions for writing sharp, concise prose and Markdown, for human readers and AI agents. Read before writing or editing documentation, READMEs, instructions, agent skills, or any prose text.
-license: CC0 1.0
+license: MIT-0
 metadata:
   author: Paleo
-  version: "0.11.0"
+  version: "0.11.1"
   repository: https://github.com/paleo/paleo-skills
 ---
 
