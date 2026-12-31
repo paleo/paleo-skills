@@ -28,12 +28,9 @@ Before writing anything, find the essence of the idea. State the essence. State 
 
 Pick the word that says exactly what you mean. Prefer the common word. Use an elaborate or technical one only when it is more precise.
 
-## Use plain sentences
+## Prefer plain sentences
 
-Say who does what, in the order it happens. Clear comes before short.
-
-- Avoid: "A settled request closes."
-- Write: "When the team agrees on a request, the manager closes it."
+For every action, say who does it. Make them the subject. Clear comes before short.
 
 ## Keep a formal register
 
