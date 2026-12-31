@@ -21,7 +21,7 @@ Each skill is a directory under `skills/`, installable with `npx skills add http
 ---
 name: <name>            # matches the directory name
 description: "One or two sentences: what the skill covers, and when to read it."
-license: CC0 1.0
+license: MIT-0
 compatibility: <optional environment assumptions>
 metadata:
   author: Paleo

@@ -1,10 +1,10 @@
 ---
 name: paroicms-website
 description: "Develop a ParoiCMS website, including its site schema, theme, configuration, and custom plugins. Read before working on a ParoiCMS website, except when working on the ParoiCMS codebase itself."
-license: CC0 1.0
+license: MIT-0
 metadata:
   author: Paleo
-  version: "0.3.0"
+  version: "0.3.1"
   repository: https://github.com/paleo/paleo-skills
 ---
 
