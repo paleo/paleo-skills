@@ -28,9 +28,9 @@ Before writing anything, find the essence of the idea. State the essence. State 
 
 Pick the word that says exactly what you mean. Prefer the common word. Use an elaborate or technical one only when it is more precise.
 
-## Write sentences the right way round
+## Use plain sentences
 
-Say who acts, then what they do. Tell events in the order they happen. Use a verb for an action, rather than a noun. Prefer a longer sentence that reads at once to a short one that the reader must decode.
+Write each sentence the right way round: say who acts, then what they do. Tell events in the order they happen. Use a verb for an action, rather than a noun. Prefer a longer sentence that reads at once to a short one that the reader must decode.
 
 - Avoid: "A settled request closes."
 - Write: "When the team agrees on a request, the manager closes it."
