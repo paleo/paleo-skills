@@ -4,7 +4,7 @@ description: Conventions for writing sharp, concise prose and Markdown, for huma
 license: CC0 1.0
 metadata:
   author: Paleo
-  version: "0.10.0"
+  version: "0.11.0"
   repository: https://github.com/paleo/paleo-skills
 ---
 
@@ -27,6 +27,13 @@ Before writing anything, find the essence of the idea. State the essence. State 
 ## Weigh every word
 
 Pick the word that says exactly what you mean. Prefer the common word. Use an elaborate or technical one only when it is more precise.
+
+## Write sentences the right way round
+
+Say who acts, then what they do. Tell events in the order they happen. Use a verb for an action, rather than a noun. Prefer a longer sentence that reads at once to a short one that the reader must decode.
+
+- Avoid: "A settled request closes."
+- Write: "When the team agrees on a request, the manager closes it."
 
 ## Keep a formal register
 
